@@ -1,0 +1,33 @@
+name: Reuable Workflow
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: 'Input description'
+        required: false
+        type: string
+        default: 'Vani'
+    secrets:
+        access-token:
+          description: 'Secret description'
+          required: true
+
+jobs:
+    checkout:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v3
+
+            - name: list files
+              run: ls -a
+    log-context-and-inputs:
+        runs-on: ubuntu-latest
+        needs: checkout
+        steps:
+            - name: Display Github Context
+              run: echo "${{ toJson(github) }}"
+            - name: Display Input Name
+              run: echo "Input name is ${{ inputs.name }}"
+            - name: Use Access Token
+              run: echo "Using access token ${{ secrets.access-token }}"
